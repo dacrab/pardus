@@ -6,13 +6,13 @@ import { estateFacts } from "../data/site";
 import estate from "../assets/estate.webp";
 ---
 
-<section id="estate" class="section">
+<section id="estate" class="section section--paper">
   <div class="shell">
-    <SectionHeader label="Estate">
+    <SectionHeader index="01" label="Estate">
       <h2 class="h2">A small estate with a long memory.</h2>
     </SectionHeader>
 
-    <div class="split">
+    <div class="split split--reverse">
       <div class="split-copy">
         <p class="lede">
           Pardus is 3.2 hectares of terraced vines on the western slope of Ano Vouno. The oldest parcels were planted
@@ -27,12 +27,12 @@ import estate from "../assets/estate.webp";
       <Figure
         src={estate}
         alt="A glass of red wine with a bunch of grapes and vine leaves on a dark table"
-        ratio="square"
+        ratio="portrait"
         caption="Mavrotragano, old vines"
         class="split-figure"
       />
     </div>
 
-    <Facts items={estateFacts} columns={3} variant="rows" class="estate-facts" />
+    <Facts items={estateFacts} variant="rows" class="estate-facts" />
   </div>
 </section>

@@ -4,9 +4,9 @@ import SectionHeader from "./SectionHeader.astro";
 import { wines } from "../data/site";
 ---
 
-<section id="wines" class="section">
+<section id="wines" class="section section--paper">
   <div class="shell">
-    <SectionHeader label="The wines">
+    <SectionHeader index="04" label="The wines">
       <div class="section-split">
         <h2 class="h2">
           Four wines, <span class="accent">one harvest each.</span>
@@ -18,33 +18,38 @@ import { wines } from "../data/site";
       </div>
     </SectionHeader>
 
-    <div class="wine-grid">
-      {wines.map((wine) => (
+    <div class="wine-list">
+      {wines.map((wine, index) => (
         <article class="wine" data-reveal>
+          <span class="meta wine-index" aria-hidden="true">
+            {String(index + 1).padStart(2, "0")}
+          </span>
+
           <header class="wine-head">
             <h3 class="wine-name">{wine.name}</h3>
-            <span class="meta wine-year">{wine.year}</span>
+            <p class="wine-varietal">{wine.varietal}</p>
           </header>
 
-          <p class="wine-varietal">{wine.varietal}</p>
-          <p class="wine-notes">{wine.notes}</p>
-
-          <dl class="wine-specs">
-            <div>
-              <dt class="meta">ABV</dt>
-              <dd>{wine.abv}</dd>
-            </div>
-            <div>
-              <dt class="meta">Maceration</dt>
-              <dd>{wine.maceration}</dd>
-            </div>
-            <div>
-              <dt class="meta">Production</dt>
-              <dd>{wine.production}</dd>
-            </div>
-          </dl>
+          <div class="wine-detail">
+            <p class="wine-notes">{wine.notes}</p>
+            <dl class="wine-specs">
+              <div>
+                <dt class="meta">ABV</dt>
+                <dd>{wine.abv}</dd>
+              </div>
+              <div>
+                <dt class="meta">Maceration</dt>
+                <dd>{wine.maceration}</dd>
+              </div>
+              <div>
+                <dt class="meta">Production</dt>
+                <dd>{wine.production}</dd>
+              </div>
+            </dl>
+          </div>
 
           <footer class="wine-foot">
+            <span class="meta wine-year">{wine.year}</span>
             <span class="wine-price">{wine.price}</span>
             <ArrowLink href="#visit">Enquire</ArrowLink>
           </footer>

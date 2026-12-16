@@ -1,14 +1,16 @@
 ---
 interface Props {
+  index: string;
   label: string;
 }
 
-const { label } = Astro.props;
+const { index, label } = Astro.props;
 ---
 
 <header class="section-head">
-  <p class="meta section-label">{label}</p>
-  <div class="section-head-body">
-    <slot />
-  </div>
+  <p class="meta section-label">
+    <span class="section-index">{index}</span>
+    {label}
+  </p>
+  <slot />
 </header>

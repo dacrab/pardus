@@ -1,13 +1,16 @@
+const geo = { lat: 38.2146, lng: 22.1234 } as const;
+
 export const site = {
   name: "Pardus",
-  url: "https://pardus.wine",
   title: "PARDUS — Natural Wine from the Aegean",
   description:
     "A natural wine estate on Ano Vouno, a Cycladic island. Hand farmed at 612 metres, fermented wild in clay and concrete, bottled unfined.",
   founded: 2019,
   altitude: 612,
-  coordinates: { lat: "38.2146° N", lng: "22.1234° E" },
-  geo: { lat: 38.2146, lng: 22.1234 },
+  areaHa: 3.2,
+  geo,
+  coordinates: { lat: `${geo.lat}° N`, lng: `${geo.lng}° E` },
+  grapes: ["Assyrtiko", "Malagousia", "Muscat", "Mavrotragano", "Voudomato"],
   address: {
     street: "Ano Vouno 84401",
     locality: "Ano Vouno",
@@ -34,16 +37,16 @@ export const nav = [
 export const stats = [
   { label: "Altitude", value: `${site.altitude} m` },
   { label: "Vines", value: "67 yrs avg" },
-  { label: "Estate", value: "3.2 ha" },
+  { label: "Estate", value: `${site.areaHa} ha` },
   { label: "Bottles / yr", value: "3,120" },
 ] as const;
 
 export const estateFacts = [
   { label: "Founded", value: String(site.founded) },
-  { label: "Hectares", value: "3.2" },
+  { label: "Hectares", value: String(site.areaHa) },
   { label: "Soils", value: "Schist, limestone" },
   { label: "Aspect", value: "North-west, meltemi" },
-  { label: "Grapes", value: "5 varieties" },
+  { label: "Grapes", value: `${site.grapes.length} varieties` },
   { label: "Winemaker", value: "M. Halaris" },
 ] as const;
 
@@ -51,7 +54,7 @@ export const landFacts = [
   { label: "Soil", value: "Schist, limestone, decomposed clay" },
   { label: "Aspect", value: "North-west, exposed to the meltemi" },
   { label: "Vines", value: "Assyrtiko and Mavrotragano, massale" },
-  { label: "Grapes", value: "Assyrtiko, Malagousia, Muscat, Mavrotragano, Voudomato" },
+  { label: "Grapes", value: site.grapes.join(", ") },
 ] as const;
 
 export const wines = [

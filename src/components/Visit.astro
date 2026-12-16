@@ -6,9 +6,9 @@ import { site, visitDetails } from "../data/site";
 import tasting from "../assets/tasting.webp";
 ---
 
-<section id="visit" class="section">
+<section id="visit" class="section section--clay">
   <div class="shell">
-    <SectionHeader label="Visit">
+    <SectionHeader index="06" label="Visit">
       <h2 class="h2">
         Come up the hill. <span class="accent">Stay until the light goes.</span>
       </h2>
@@ -21,7 +21,7 @@ import tasting from "../assets/tasting.webp";
           western sea.
         </p>
 
-        <Facts items={visitDetails} columns={2} variant="rows" class="visit-details" />
+        <Facts items={visitDetails} variant="rows" class="visit-details" />
 
         <a href={`mailto:${site.email.visit}`} class="btn">
           Request a tasting
