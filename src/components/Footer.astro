@@ -1,8 +1,17 @@
 ---
-import ArrowLink from "./ArrowLink.astro";
 import { nav, site } from "../data/site";
 
 const year = new Date().getFullYear();
+const columns = [
+  { title: "Index", links: nav },
+  {
+    title: "Contact",
+    links: [
+      { label: site.email.hello, href: `mailto:${site.email.hello}` },
+      { label: site.email.visit, href: `mailto:${site.email.visit}` },
+    ],
+  },
+];
 ---
 
 <footer class="site-footer">
@@ -12,36 +21,28 @@ const year = new Date().getFullYear();
         <h2 class="footer-title">
           A letter, <em>twice a year,</em> no more.
         </h2>
-        <ArrowLink href={`mailto:${site.email.hello}?subject=Subscribe`}>Join the letter</ArrowLink>
+        <a class="link" href={`mailto:${site.email.hello}?subject=Subscribe`}>
+          Join the letter
+        </a>
       </div>
 
       <nav class="footer-cols" aria-label="Footer">
-        <div>
-          <p class="meta">Index</p>
-          <ul>
-            {nav.map((item) => (
-              <li>
-                <a href={item.href}>{item.label}</a>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div>
-          <p class="meta">Contact</p>
-          <ul>
-            <li>
-              <a href={`mailto:${site.email.hello}`}>{site.email.hello}</a>
-            </li>
-            <li>
-              <a href={`mailto:${site.email.visit}`}>{site.email.visit}</a>
-            </li>
-          </ul>
-        </div>
+        {columns.map((column) => (
+          <div>
+            <p class="note footer-col-title">{column.title}</p>
+            <ul>
+              {column.links.map((link) => (
+                <li>
+                  <a href={link.href}>{link.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </nav>
     </div>
 
-    <p class="meta footer-bottom">
+    <p class="note footer-bottom">
       <span>
         © {year} {site.name} Wine Project
       </span>
@@ -51,10 +52,110 @@ const year = new Date().getFullYear();
       </span>
     </p>
 
-    <svg class="footer-word" viewBox="0 0 1200 330" aria-hidden="true" focusable="false">
-      <text x="600" y="290" text-anchor="middle" textLength="1200" lengthAdjust="spacingAndGlyphs">
+    <svg class="footer-word" viewBox="0 0 1200 420" aria-hidden="true" focusable="false">
+      <text x="600" y="332" text-anchor="middle" textLength="1200" lengthAdjust="spacingAndGlyphs">
         pardus
       </text>
     </svg>
   </div>
 </footer>
+
+<style>
+  .site-footer {
+    padding-top: clamp(3.5rem, 6vw, 5.5rem);
+    background: var(--bg);
+    color: var(--fg);
+    overflow: hidden;
+  }
+
+  .footer-top {
+    display: grid;
+    gap: clamp(2.25rem, 4.5vw, 3.5rem);
+    padding-bottom: clamp(2.25rem, 4.5vw, 3.5rem);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .footer-title {
+    max-width: 15ch;
+    margin-bottom: 1.5rem;
+    font-size: clamp(2.1rem, 4vw, 3.4rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+  }
+
+  .footer-title em {
+    color: var(--accent);
+  }
+
+  .footer-cols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .footer-col-title {
+    color: var(--dim);
+  }
+
+  .footer-cols ul {
+    margin-top: 0.75rem;
+  }
+
+  .footer-cols li + li {
+    margin-top: 0.3rem;
+  }
+
+  .footer-cols a {
+    overflow-wrap: anywhere;
+    font-size: 0.95rem;
+    color: var(--fg-soft);
+    transition: color 0.2s var(--ease);
+  }
+
+  .footer-cols a:hover {
+    color: var(--link-hover);
+  }
+
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    padding-block: 1.15rem;
+    color: var(--dim);
+  }
+
+  @media (min-width: 48rem) {
+    .footer-bottom {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+    }
+
+    .footer-bottom > :nth-child(2) {
+      text-align: center;
+    }
+
+    .footer-bottom > :last-child {
+      justify-self: end;
+    }
+  }
+
+  .footer-word {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: clamp(0.75rem, 2.5vw, 1.75rem);
+    fill: var(--wordmark);
+    font-family: var(--display);
+    font-size: 340px;
+    font-weight: 400;
+    user-select: none;
+  }
+
+  @media (min-width: 80rem) {
+    .footer-top {
+      grid-template-columns: 7fr 5fr;
+      align-items: start;
+    }
+  }
+</style>

@@ -1,26 +1,26 @@
 ---
-import Facts from "./Facts.astro";
 import Figure from "./Figure.astro";
-import SectionHeader from "./SectionHeader.astro";
-import { estateFacts } from "../data/site";
+import { site } from "../data/site";
 import estate from "../assets/estate.webp";
 ---
 
-<section id="estate" class="section section--paper">
+<section id="estate" class="section">
   <div class="shell">
-    <SectionHeader index="01" label="Estate">
-      <h2 class="h2">A small estate with a long memory.</h2>
-    </SectionHeader>
+    <h2 class="h2 estate-title">A small estate with a long memory.</h2>
 
-    <div class="split split--reverse">
-      <div class="split-copy">
+    <div class="estate-grid">
+      <div class="prose">
         <p class="lede">
-          Pardus is 3.2 hectares of terraced vines on the western slope of Ano Vouno. The oldest parcels were planted
-          around 1958.
+          Pardus is {site.areaHa} hectares of terraced vines on the western slope of Ano Vouno. The oldest parcels were
+          planted around 1958.
         </p>
         <p>
           We harvest in small crates and sort at the vine. The wine ferments on native yeast in old clay and concrete,
           then rests on its lees until it is ready. Nothing is added that the wine does not need.
+        </p>
+        <p>
+          The estate was founded in {site.founded}. Schist and limestone underfoot, a north-west aspect, straight into
+          the meltemi. Five varieties, farmed by hand; the wine is made by M. Halaris.
         </p>
       </div>
 
@@ -29,10 +29,36 @@ import estate from "../assets/estate.webp";
         alt="A glass of red wine with a bunch of grapes and vine leaves on a dark table"
         ratio="portrait"
         caption="Mavrotragano, old vines"
-        class="split-figure"
+        class="estate-figure"
       />
     </div>
-
-    <Facts items={estateFacts} variant="rows" class="estate-facts" />
   </div>
 </section>
+
+<style>
+  .estate-title {
+    max-width: 15ch;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+
+  .estate-grid {
+    display: grid;
+    gap: clamp(2.25rem, 5vw, 3.5rem);
+    align-items: start;
+  }
+
+  .estate-figure {
+    width: 100%;
+  }
+
+  @media (min-width: 64rem) {
+    .estate-grid {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: clamp(3rem, 5vw, 5rem);
+    }
+
+    .estate-grid .prose {
+      padding-top: 0.4rem;
+    }
+  }
+</style>

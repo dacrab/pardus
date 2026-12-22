@@ -1,52 +1,95 @@
 ---
-import ArrowLink from "./ArrowLink.astro";
-import Facts from "./Facts.astro";
-import Figure from "./Figure.astro";
-import { site, stats } from "../data/site";
+import { Image } from "astro:assets";
+import { site } from "../data/site";
 import vineyard from "../assets/vineyard.webp";
 ---
 
-<section id="hero" class="hero">
+<section id="hero" class="cover">
   <div class="shell">
-    <div class="hero-meta meta">
-      <span>Ano Vouno · Cyclades</span>
-      <span>Est. {site.founded}</span>
-      <span>
-        {site.coordinates.lat} · {site.coordinates.lng}
-      </span>
-    </div>
+    <p class="cover-place caption">Ano Vouno, Cyclades — since {site.founded}</p>
 
-    <h1 class="hero-title">
-      par<span>·</span>dus
+    <h1 class="cover-title">
+      Wine grown
+      <br />
+      above the meltemi.
     </h1>
 
-    <div class="hero-main">
-      <div class="hero-copy">
-        <p class="lede hero-lede">
-          A natural wine estate on Ano Vouno, a Cycladic island. Hand farmed at {site.altitude} metres, fermented wild
-          in clay and concrete, bottled unfined.
-        </p>
+    <div class="cover-intro">
+      <p class="lede">
+        A natural wine estate on Ano Vouno, a Cycladic island. Hand farmed at {site.altitude} metres, fermented wild in
+        clay and concrete, bottled unfined.
+      </p>
+      <p class="cover-links">
+        <a href="#wines" class="link">
+          Explore the wines
+        </a>
+        <a href="#estate" class="link">
+          The estate
+        </a>
+      </p>
+    </div>
+  </div>
 
-        <div class="hero-actions">
-          <a href="#wines" class="btn">
-            Explore the wines
-          </a>
-          <ArrowLink href="#visit">Book a tasting</ArrowLink>
-        </div>
-      </div>
-
-      <Figure
+  <figure class="plate">
+    <div class="bleed plate-img">
+      <Image
         src={vineyard}
         alt="A glass of red wine on a stone ledge above terraced vineyard rows at dusk"
-        ratio="portrait"
-        caption="Kouloura terraces"
-        eager
-        class="hero-figure"
-      >
-        <span slot="meta">{site.altitude} m</span>
-      </Figure>
+        width={vineyard.width}
+        height={vineyard.height}
+        widths={[760, 1100, 1600, 2000]}
+        sizes="100vw"
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+      />
     </div>
-
-    <Facts items={stats} class="hero-stats" />
-  </div>
+    <figcaption class="shell caption plate-cap">Kouloura terraces, looking west — {site.altitude} metres</figcaption>
+  </figure>
 </section>
+
+<style>
+  .cover {
+    padding-top: clamp(2.25rem, 5vw, 4rem);
+    background: var(--bone);
+  }
+
+  .cover-place {
+    margin-bottom: clamp(0.9rem, 2vw, 1.5rem);
+  }
+
+  .cover-title {
+    max-width: 14ch;
+  }
+
+  .cover-intro {
+    display: grid;
+    gap: 1.5rem;
+    justify-items: start;
+    padding-top: clamp(1.75rem, 4vw, 2.75rem);
+    padding-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .cover-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 1rem 2rem;
+  }
+
+  .plate-img {
+    overflow: hidden;
+    background: var(--ink);
+  }
+
+  .plate-img img {
+    width: 100%;
+    height: clamp(17rem, 58vh, 36rem);
+    object-fit: cover;
+    object-position: 50% 42%;
+  }
+
+  .plate-cap {
+    margin-top: 0.9rem;
+  }
+</style>

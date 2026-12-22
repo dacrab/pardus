@@ -1,43 +1,85 @@
 ---
 import Figure from "./Figure.astro";
-import SectionHeader from "./SectionHeader.astro";
 import { processSteps } from "../data/site";
 import pour from "../assets/pour.webp";
 ---
 
-<section id="process" class="section section--olive">
+<section id="process" class="section">
   <div class="shell">
-    <SectionHeader index="05" label="The process">
-      <h2 class="h2">
-        Twelve months, <span class="accent">vine to bottle.</span>
-      </h2>
-    </SectionHeader>
+    <h2 class="h2 process-title">Twelve months, vine to bottle.</h2>
 
     <div class="process-grid">
       <ol class="steps">
-        {processSteps.map((step, index) => (
-          <li class="step" data-reveal>
-            <span class="step-num" aria-hidden="true">
-              {String(index + 1).padStart(2, "0")}
-            </span>
-            <div>
-              <div class="step-head">
-                <h3 class="step-title">{step.title}</h3>
-                <span class="meta step-time">{step.timing}</span>
-              </div>
-              <p class="step-body">{step.body}</p>
-            </div>
+        {processSteps.map((step) => (
+          <li class="step">
+            <p class="caption step-when">{step.timing}</p>
+            <h3 class="step-title">{step.title}</h3>
+            <p class="step-text">{step.body}</p>
           </li>
         ))}
       </ol>
 
-      <Figure
-        src={pour}
-        alt="Wine being poured into a glass in a dark cellar"
-        ratio="portrait"
-        caption="Free-run juice, September"
-        class="process-figure"
-      />
+      <div class="process-plate">
+        <Figure
+          src={pour}
+          alt="Wine being poured into a glass in a dark cellar"
+          ratio="portrait"
+          caption="Free-run juice, September"
+        />
+      </div>
     </div>
   </div>
 </section>
+
+<style>
+  .process-title {
+    max-width: 14ch;
+    margin-bottom: clamp(2.25rem, 4.5vw, 3.5rem);
+  }
+
+  .process-grid {
+    display: grid;
+    gap: clamp(2.25rem, 5vw, 3.5rem);
+    align-items: start;
+  }
+
+  .steps {
+    display: grid;
+  }
+
+  .step {
+    padding-block: clamp(1.25rem, 2.4vw, 1.9rem);
+    border-top: 1px solid var(--rule);
+  }
+
+  .step:last-child {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .step-when {
+    color: var(--fg-soft);
+  }
+
+  .step-title {
+    margin-top: 0.35rem;
+  }
+
+  .step-text {
+    max-width: 38ch;
+    margin-top: 0.55rem;
+    font-size: 1rem;
+    color: var(--fg-soft);
+  }
+
+  @media (min-width: 64rem) {
+    .process-grid {
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+      gap: clamp(3rem, 6vw, 5.5rem);
+    }
+
+    .process-plate {
+      position: sticky;
+      top: calc(var(--header-h) + 1.75rem);
+    }
+  }
+</style>

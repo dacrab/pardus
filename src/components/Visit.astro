@@ -1,42 +1,95 @@
 ---
-import Facts from "./Facts.astro";
 import Figure from "./Figure.astro";
-import SectionHeader from "./SectionHeader.astro";
 import { site, visitDetails } from "../data/site";
 import tasting from "../assets/tasting.webp";
 ---
 
 <section id="visit" class="section section--clay">
   <div class="shell">
-    <SectionHeader index="06" label="Visit">
-      <h2 class="h2">
-        Come up the hill. <span class="accent">Stay until the light goes.</span>
-      </h2>
-    </SectionHeader>
+    <h2 class="h2 visit-title">Come up the hill. Stay until the light goes.</h2>
 
-    <div class="split">
-      <div class="split-copy">
+    <Figure
+      src={tasting}
+      alt="Four glasses of wine ranged across the head of an oak barrel"
+      ratio="banner"
+      caption="The tasting terrace, late afternoon"
+      class="visit-figure"
+    />
+
+    <div class="visit-row">
+      <div class="visit-copy">
         <p class="lede">
           Tastings are by appointment, for no more than eight people, on a stone terrace overlooking the village and the
           western sea.
         </p>
-
-        <Facts items={visitDetails} variant="rows" class="visit-details" />
-
         <a href={`mailto:${site.email.visit}`} class="btn">
           Request a tasting
         </a>
       </div>
 
-      <Figure
-        src={tasting}
-        alt="Four glasses of wine ranged across the head of an oak barrel"
-        ratio="landscape"
-        caption="The tasting terrace"
-        class="split-figure"
-      >
-        <span slot="meta">{site.altitude} m</span>
-      </Figure>
+      <dl class="visit-details">
+        {visitDetails.map((detail) => (
+          <div class="visit-detail">
+            <dt class="note">{detail.label}</dt>
+            <dd>{detail.value}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
   </div>
 </section>
+
+<style>
+  .visit-title {
+    max-width: 16ch;
+    margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
+  }
+
+  .visit-figure {
+    width: 100%;
+  }
+
+  .visit-row {
+    display: grid;
+    gap: clamp(2rem, 5vw, 3.5rem);
+    margin-top: clamp(2rem, 4vw, 3rem);
+    align-items: start;
+  }
+
+  .visit-copy {
+    display: grid;
+    gap: 1.75rem;
+    justify-items: start;
+  }
+
+  .visit-details {
+    width: 100%;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .visit-detail {
+    display: grid;
+    gap: 0.25rem;
+    padding-block: 0.85rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .visit-detail dt {
+    color: var(--fg-soft);
+  }
+
+  @media (min-width: 40rem) {
+    .visit-detail {
+      grid-template-columns: minmax(6rem, 0.3fr) minmax(0, 1fr);
+      gap: 1.25rem;
+      align-items: baseline;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .visit-row {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: clamp(3rem, 6vw, 5.5rem);
+    }
+  }
+</style>

@@ -1,4 +1,11 @@
 const geo = { lat: 38.2146, lng: 22.1234 } as const;
+const address = {
+  street: "Ano Vouno 84401",
+  locality: "Ano Vouno",
+  region: "Cyclades",
+  postalCode: "84401",
+  country: "GR",
+} as const;
 
 export const site = {
   name: "Pardus",
@@ -12,12 +19,8 @@ export const site = {
   coordinates: { lat: `${geo.lat}° N`, lng: `${geo.lng}° E` },
   grapes: ["Assyrtiko", "Malagousia", "Muscat", "Mavrotragano", "Voudomato"],
   address: {
-    street: "Ano Vouno 84401",
-    locality: "Ano Vouno",
-    region: "Cyclades",
-    postalCode: "84401",
-    country: "GR",
-    display: "Ano Vouno, Cyclades",
+    ...address,
+    display: `${address.locality}, ${address.region}`,
   },
   email: {
     hello: "hello@pardus.wine",
@@ -26,19 +29,19 @@ export const site = {
 } as const;
 
 export const nav = [
-  { label: "Manifesto", href: "#manifesto" },
-  { label: "The land", href: "#land" },
-  { label: "Wines", href: "#wines" },
-  { label: "Process", href: "#process" },
-  { label: "Visit", href: "#visit" },
+  { label: "Manifesto", href: "/#manifesto" },
+  { label: "The land", href: "/#land" },
+  { label: "Wines", href: "/#wines" },
+  { label: "Process", href: "/#process" },
+  { label: "Visit", href: "/#visit" },
 ] as const;
 
 /** The four headline numbers. */
 export const stats = [
   { label: "Altitude", value: `${site.altitude} m` },
-  { label: "Vines", value: "67 yrs avg" },
+  { label: "Vine age", value: "67 yrs" },
   { label: "Estate", value: `${site.areaHa} ha` },
-  { label: "Bottles / yr", value: "3,120" },
+  { label: "Bottles / year", value: "3,120" },
 ] as const;
 
 export const estateFacts = [

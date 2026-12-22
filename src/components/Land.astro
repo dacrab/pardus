@@ -1,38 +1,64 @@
 ---
-import Facts from "./Facts.astro";
-import Figure from "./Figure.astro";
-import SectionHeader from "./SectionHeader.astro";
-import { landFacts, site } from "../data/site";
+import { Image } from "astro:assets";
 import land from "../assets/land.webp";
 ---
 
-<section id="land" class="section section--land">
+<section id="land" class="section land">
   <div class="shell">
-    <SectionHeader index="03" label="The land">
-      <h2 class="h2">
-        Six hundred and twelve metres <span class="accent">above the meltemi.</span>
-      </h2>
-    </SectionHeader>
+    <h2 class="h2 land-title">Six hundred and twelve metres above the meltemi.</h2>
   </div>
 
-  <Figure
-    src={land}
-    alt="Sunlit barley cover crop moving in the wind on the upper terraces"
-    ratio="wide"
-    caption="Cover crop on the upper terraces"
-    overlay
-    class="land-figure"
-  >
-    <div class="land-altitude" aria-hidden="true">
-      <strong>{site.altitude}</strong>
-      <span class="meta">metres</span>
+  <figure class="land-plate">
+    <div class="bleed land-img">
+      <Image
+        src={land}
+        alt="Sunlit barley cover crop moving in the wind on the upper terraces"
+        width={land.width}
+        height={land.height}
+        widths={[800, 1200, 1600, 2000]}
+        sizes="100vw"
+        decoding="async"
+      />
     </div>
-    <span slot="meta">
-      {site.coordinates.lat} · {site.coordinates.lng}
-    </span>
-  </Figure>
+    <figcaption class="shell caption land-cap">Cover crop on the upper terraces</figcaption>
+  </figure>
 
   <div class="shell">
-    <Facts items={landFacts} class="land-facts" />
+    <div class="prose">
+      <p>
+        The top parcels sit on schist, limestone and decomposed clay, facing north-west into the full force of the wind.
+        Assyrtiko and Mavrotragano come from massale selection; Malagousia, Muscat and Voudomato fill the remaining
+        rows.
+      </p>
+      <p>
+        Nothing is irrigated. The barley in the photograph is last year's cover crop, turned back into the soil before
+        spring.
+      </p>
+    </div>
   </div>
 </section>
+
+<style>
+  .land-title {
+    max-width: 16ch;
+  }
+
+  .land-plate {
+    margin-block: clamp(2rem, 4vw, 3rem);
+  }
+
+  .land-img {
+    overflow: hidden;
+    background: var(--ink);
+  }
+
+  .land-img img {
+    width: 100%;
+    height: clamp(20rem, 62vh, 42rem);
+    object-fit: cover;
+  }
+
+  .land-cap {
+    margin-top: 1rem;
+  }
+</style>

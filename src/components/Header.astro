@@ -1,11 +1,13 @@
 ---
-import Brand from "./Brand.astro";
 import { nav, site } from "../data/site";
 ---
 
-<header class="site-header" data-header>
+<header class="site-header">
   <div class="shell header-inner">
-    <Brand href="/" />
+    <a href="/" class="brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      {site.name}
+    </a>
 
     <nav class="desktop-nav" aria-label="Primary">
       {nav.map((item) => (
@@ -15,12 +17,12 @@ import { nav, site } from "../data/site";
       ))}
     </nav>
 
-    <a href="#visit" class="header-cta">
+    <a href="/#visit" class="link header-cta">
       Book a tasting
     </a>
 
-    <button class="icon-btn" type="button" data-menu-open aria-label="Open navigation" aria-controls="menu">
-      <span class="icon-burger" aria-hidden="true"></span>
+    <button class="menu-btn" type="button" data-menu-open aria-label="Open navigation" aria-controls="menu">
+      Menu
     </button>
   </div>
 </header>
@@ -28,22 +30,24 @@ import { nav, site } from "../data/site";
 <dialog id="menu" class="menu" aria-label="Site navigation">
   <div class="menu-inner">
     <div class="menu-head">
-      <Brand />
-      <button class="icon-btn" type="button" data-menu-close aria-label="Close navigation">
-        <span aria-hidden="true">×</span>
+      <span class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        {site.name}
+      </span>
+      <button class="menu-btn menu-btn--close" type="button" data-menu-close aria-label="Close navigation">
+        Close
       </button>
     </div>
 
     <nav class="menu-nav" aria-label="Mobile">
-      {nav.map((item, index) => (
+      {nav.map((item) => (
         <a href={item.href} class="menu-link">
-          <span class="meta menu-num">{String(index + 1).padStart(2, "0")}</span>
           {item.label}
         </a>
       ))}
     </nav>
 
-    <p class="meta menu-foot">
+    <p class="menu-foot">
       <a href={`mailto:${site.email.visit}`}>{site.email.visit}</a>
       <span>{site.address.display}</span>
     </p>
@@ -51,23 +55,24 @@ import { nav, site } from "../data/site";
 </dialog>
 
 <script>
-  const header = document.querySelector<HTMLElement>("[data-header]");
   const menu = document.querySelector<HTMLDialogElement>("#menu");
   const openButton = document.querySelector<HTMLButtonElement>("[data-menu-open]");
   const closeButton = document.querySelector<HTMLButtonElement>("[data-menu-close]");
 
-  const syncHeader = () => header?.classList.toggle("is-scrolled", window.scrollY > 8);
-  syncHeader();
-  window.addEventListener("scroll", syncHeader, { passive: true });
-
   if (menu && openButton) {
-    openButton.addEventListener("click", () => menu.showModal());
-    closeButton?.addEventListener("click", () => menu.close());
-    menu.addEventListener("click", (event) => {
-      if (event.target === menu) menu.close();
+    const closeMenu = () => menu.close();
+
+    openButton.addEventListener("click", () => {
+      menu.showModal();
     });
+    closeButton?.addEventListener("click", closeMenu);
+    menu.addEventListener("close", () => closeMenu());
+    menu.addEventListener("click", (event) => {
+      if (event.target === menu) closeMenu();
+    });
+    menu.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
     window.matchMedia("(min-width: 48rem)").addEventListener("change", (event) => {
-      if (event.matches) menu.close();
+      if (event.matches) closeMenu();
     });
   }
 
@@ -77,14 +82,17 @@ import { nav, site } from "../data/site";
     .filter((section): section is HTMLElement => section !== null);
 
   if (sections.length && "IntersectionObserver" in window) {
+    const visible = new Set<Element>();
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          for (const link of links) {
-            if (link.hash === `#${entry.target.id}`) link.setAttribute("aria-current", "location");
-            else link.removeAttribute("aria-current");
-          }
+          if (entry.isIntersecting) visible.add(entry.target);
+          else visible.delete(entry.target);
+        }
+        const active = sections.find((section) => visible.has(section));
+        for (const link of links) {
+          if (active && link.hash === `#${active.id}`) link.setAttribute("aria-current", "location");
+          else link.removeAttribute("aria-current");
         }
       },
       { rootMargin: "-45% 0px -50% 0px" },
@@ -92,3 +100,160 @@ import { nav, site } from "../data/site";
     sections.forEach((section) => observer.observe(section));
   }
 </script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    height: var(--header-h);
+    border-bottom: 1px solid var(--line);
+    background: color-mix(in srgb, var(--bone) 94%, transparent);
+    backdrop-filter: blur(10px);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 2.5vw, 2.25rem);
+    height: 100%;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-right: auto;
+    font-family: var(--display);
+    font-size: 1.35rem;
+    letter-spacing: -0.02em;
+  }
+
+  .brand-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--clay);
+  }
+
+  .desktop-nav {
+    display: none;
+    align-items: center;
+    gap: clamp(1.1rem, 2.2vw, 2rem);
+  }
+
+  .nav-link {
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+    transition: color 0.2s var(--ease);
+  }
+
+  .nav-link:hover,
+  .nav-link[aria-current] {
+    color: var(--ink);
+  }
+
+  .nav-link[aria-current] {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.4em;
+    text-decoration-color: var(--clay);
+  }
+
+  .header-cta {
+    display: none;
+    font-size: 0.95rem;
+  }
+
+  .menu-btn {
+    padding: 0.35rem 0;
+    border: 0;
+    background: none;
+    font-size: 0.95rem;
+    cursor: pointer;
+  }
+
+  :global(html:has(dialog[open])) {
+    overflow: hidden;
+  }
+
+  .menu {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: var(--ink);
+    color: var(--bone);
+  }
+
+  .menu::backdrop {
+    background: color-mix(in srgb, var(--ink) 40%, transparent);
+  }
+
+  .menu-inner {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    padding: 0 var(--gutter) 2rem;
+    overflow-y: auto;
+  }
+
+  .menu-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--header-h);
+    border-bottom: 1px solid var(--line-dark);
+  }
+
+  .menu-btn--close {
+    color: var(--bone);
+  }
+
+  .menu-nav {
+    display: flex;
+    flex-direction: column;
+    margin-block: auto;
+    padding-block: 2rem;
+  }
+
+  .menu-link {
+    padding-block: 0.7rem;
+    font-family: var(--display);
+    font-size: clamp(2.2rem, 9vw, 3.4rem);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+  }
+
+  .menu-foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.4rem 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line-dark);
+    font-size: 0.9rem;
+    color: var(--dim);
+  }
+
+  .menu-foot a {
+    color: var(--clay-light);
+  }
+
+  @media (min-width: 48rem) {
+    .desktop-nav {
+      display: flex;
+    }
+
+    .header-cta {
+      display: inline-flex;
+    }
+
+    .menu-btn {
+      display: none;
+    }
+  }
+</style>
